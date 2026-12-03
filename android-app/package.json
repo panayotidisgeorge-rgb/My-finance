@@ -4,12 +4,12 @@
   "private": true,
   "description": "Android wrapper (Capacitor) for SpendPattern. The app itself is the web app in the repository root.",
   "dependencies": {
-    "@aparajita/capacitor-biometric-auth": "latest",
-    "@capacitor/android": "latest",
-    "@capacitor/app": "latest",
-    "@capacitor/cli": "latest",
-    "@capacitor/core": "latest",
-    "@capgo/native-purchases": "latest",
-    "@capacitor-community/in-app-review": "latest"
+    "@aparajita/capacitor-biometric-auth": "^10.0.0",
+    "@capacitor/android": "^8.1.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/cli": "^8.1.0",
+    "@capacitor/core": "^8.1.0",
+    "@capgo/native-purchases": "^8.9.16",
+    "@capacitor-community/in-app-review": "^8.0.0"
   }
 }
