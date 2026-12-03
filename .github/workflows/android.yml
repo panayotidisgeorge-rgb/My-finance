@@ -65,39 +65,22 @@ jobs:
           f=android/app/src/main/assets/public/index.html
           sed -i 's#<head>#<head><script>window.SP_TEST=1</script>#' "$f"
           grep -c "SP_TEST" "$f"
-      - name: Release optimisation (R8) and Android edge-to-edge
+      - name: Release optimisation (R8 code shrinking only)
         working-directory: android-app
         run: |
           python3 - <<'PY'
-          import re,glob
+          import re
           p='android/app/build.gradle'
           s=open(p).read()
           m=re.search(r'release\s*\{[^{}]*\}',s)
           assert m, 'release block not found'
           blk=m.group(0)
           nb=re.sub(r'minifyEnabled\s+\w+','minifyEnabled true',blk)
-          if 'shrinkResources' not in nb: nb=nb.replace('minifyEnabled true','minifyEnabled true\n            shrinkResources true',1)
           nb=re.sub(r"getDefaultProguardFile\('proguard-android\.txt'\)","getDefaultProguardFile('proguard-android-optimize.txt')",nb)
           s=s.replace(blk,nb,1)
           open(p,'w').write(s)
           print(nb)
           open('android/app/proguard-rules.pro','a').write('\n'+open('proguard-extra.pro').read())
-          f=glob.glob('android/app/src/main/java/**/MainActivity.java',recursive=True)[0]
-          open(f,'w').write("""package app.spendpattern.finance;
-
-          import android.os.Bundle;
-          import androidx.activity.EdgeToEdge;
-          import com.getcapacitor.BridgeActivity;
-
-          public class MainActivity extends BridgeActivity {
-              @Override
-              public void onCreate(Bundle savedInstanceState) {
-                  EdgeToEdge.enable(this);
-                  super.onCreate(savedInstanceState);
-              }
-          }
-          """.replace('\n          ','\n'))
-          print(open(f).read())
           PY
       - name: Build test APK
         working-directory: android-app/android
