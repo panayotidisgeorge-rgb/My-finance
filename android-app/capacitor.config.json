@@ -3,5 +3,13 @@
   "appName": "SpendPattern",
   "webDir": "www",
   "backgroundColor": "#000000",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
 }
